@@ -428,4 +428,4 @@ For provider-specific issues:
 - **Google**: https://developers.googleblog.com/
 
 For clilama issues:
-- GitHub Issues: https://github.com/yourusername/clilama/issues
+- GitHub Issues: https://github.com/Eutectico/clilama/issues

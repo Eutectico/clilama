@@ -44,7 +44,7 @@ Whether you're building automation scripts, experimenting with models, or integr
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/clilama.git
+git clone https://github.com/Eutectico/clilama.git
 cd clilama
 
 # Build and run with Docker
@@ -62,7 +62,7 @@ See [DOCKER.md](DOCKER.md) for complete Docker documentation.
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/clilama.git
+git clone https://github.com/Eutectico/clilama.git
 cd clilama
 
 # Create virtual environment

@@ -46,9 +46,9 @@ dev = [
 clilama = "clilama.cli.main:app"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/clilama"
-Repository = "https://github.com/yourusername/clilama"
-Issues = "https://github.com/yourusername/clilama/issues"
+Homepage = "https://github.com/Eutectico/clilama"
+Repository = "https://github.com/Eutectico/clilama"
+Issues = "https://github.com/Eutectico/clilama/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

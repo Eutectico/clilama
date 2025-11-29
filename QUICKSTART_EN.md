@@ -318,6 +318,6 @@ clilama models remove <model-name> --force
 
 - Check `CLAUDE.md` for architecture details
 - Review `README.md` for project overview
-- Visit issues: https://github.com/yourusername/clilama/issues
+- Visit issues: https://github.com/Eutectico/clilama/issues
 
 Happy hacking! 🦙
