@@ -1,0 +1,52 @@
+FROM nvidia/cuda:12.2.0-devel-ubuntu22.04
+
+# Install Python 3.11
+RUN apt-get update && apt-get install -y \
+    software-properties-common \
+    && add-apt-repository ppa:deadsnakes/ppa \
+    && apt-get update && apt-get install -y \
+    python3.11 \
+    python3.11-dev \
+    python3.11-distutils \
+    python3-pip \
+    build-essential \
+    cmake \
+    git \
+    wget \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set python3.11 as default
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1
+
+# Set working directory
+WORKDIR /app
+
+# Copy project files
+COPY pyproject.toml .
+COPY src/ src/
+COPY README.md .
+COPY CLAUDE.md .
+
+# Upgrade pip
+RUN python3 -m pip install --no-cache-dir --upgrade pip
+
+# Install llama-cpp-python with CUDA support
+ENV CMAKE_ARGS="-DLLAMA_CUBLAS=on"
+ENV FORCE_CMAKE=1
+
+# Install Python dependencies with CUDA support
+RUN pip install --no-cache-dir llama-cpp-python --force-reinstall --upgrade --no-cache-dir && \
+    pip install --no-cache-dir -e .
+
+# Create models directory
+RUN mkdir -p /root/.clilama/models
+
+# Set environment variables
+ENV CLILAMA_MODELS_DIR=/root/.clilama/models
+ENV PYTHONUNBUFFERED=1
+ENV CUDA_VISIBLE_DEVICES=0
+
+# Entry point
+ENTRYPOINT ["clilama"]
+CMD ["--help"]

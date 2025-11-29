@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  clilama:
+    build: .
+    image: clilama:latest
+    container_name: clilama
+    stdin_open: true
+    tty: true
+    volumes:
+      # Mount models directory to persist downloads
+      - clilama-models:/root/.clilama/models
+      # Optional: mount local directory for development
+      # - ./src:/app/src
+    environment:
+      - CLILAMA_MODELS_DIR=/root/.clilama/models
+      - CLILAMA_DEFAULT_TEMPERATURE=0.7
+      - CLILAMA_DEFAULT_CONTEXT_SIZE=2048
+    # For interactive use
+    profiles:
+      - interactive
+
+  # CPU-optimized version
+  clilama-cpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: clilama:cpu
+    container_name: clilama-cpu
+    stdin_open: true
+    tty: true
+    volumes:
+      - clilama-models:/root/.clilama/models
+    environment:
+      - CLILAMA_MODELS_DIR=/root/.clilama/models
+
+  # GPU-enabled version (requires NVIDIA Docker)
+  clilama-gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    image: clilama:gpu
+    container_name: clilama-gpu
+    stdin_open: true
+    tty: true
+    volumes:
+      - clilama-models:/root/.clilama/models
+    environment:
+      - CLILAMA_MODELS_DIR=/root/.clilama/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles:
+      - gpu
+
+volumes:
+  clilama-models:
+    driver: local
