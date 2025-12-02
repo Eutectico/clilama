@@ -36,12 +36,15 @@ def main(
 
 
 # Import commands to register them with the app
-from clilama.cli import run, shell, models, providers  # noqa: E402
+from clilama.cli.run import run_command  # noqa: E402
+from clilama.cli.shell import shell_command  # noqa: E402
+from clilama.cli.models import app as models_app  # noqa: E402
+from clilama.cli.providers import providers_command  # noqa: E402
 
-app.add_typer(models.app, name="models")
-app.command(name="run")(run.run_command)
-app.command(name="shell")(shell.shell_command)
-app.command(name="providers")(providers.providers_command)
+app.add_typer(models_app, name="models")
+app.command(name="run")(run_command)
+app.command(name="shell")(shell_command)
+app.command(name="providers")(providers_command)
 
 
 if __name__ == "__main__":

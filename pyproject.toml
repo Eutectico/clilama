@@ -50,8 +50,13 @@ Homepage = "https://github.com/Eutectico/clilama"
 Repository = "https://github.com/Eutectico/clilama"
 Issues = "https://github.com/Eutectico/clilama/issues"
 
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["clilama*"]
+namespaces = false
 
 [tool.black]
 line-length = 100
